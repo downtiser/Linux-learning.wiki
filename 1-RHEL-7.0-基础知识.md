@@ -1,3 +1,4 @@
+# RHEL(Red Hat Enterprise Linux)
 **RPM**(红帽软件包管理器):
 即将程序源码与安装规则整合的管理器，目的是降低软件安装难度
 
