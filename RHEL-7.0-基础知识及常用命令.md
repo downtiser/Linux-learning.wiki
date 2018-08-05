@@ -91,7 +91,7 @@
 * `ifconfig`:获取网卡配置及网络状态等信息
     * 格式：`ifconfig 网络设备 参数`
     * 例：
-        1. `ifconfig`>>>  
+        1. `ifconfig`>>>应该注意结果中的 **inet** , **ether** 参数值,分别表示ipv4地址和Mac地址,如果没有inet一项,一般是网卡配置文件没有配置好或者网卡没有激活.网卡配置可见第九章
         ![结果](https://github.com/downtiser/Linux-learning/blob/master/pic3.jpg)
 * `uname`:用于查看系统内核与系统版本等信息
     * 格式:`uname 参数`
@@ -117,9 +117,11 @@ root     pts/0        2018-08-04 17:46 (:0)
 root     pts/1        2018-08-05 11:28 (192.168.10.1)
 ```
 * `last`:查看系统登录记录
-* `hostory`:显示历史执行过的命令,默认存1000条,修改**/etc/profile**下的**HISTSIZE**参数可以修改存储条数**-c**参数可以清空历史.
-    * 例:`history`>>>  
+* `hostory`:显示历史执行过的命令,默认存1000条,修改**/etc/profile**下的 **HISTSIZE** 变量可以修改存储条数 **-c** 参数可以清空历史.
+    * 例:
+        1. `history`>>>  
                 ![结果](https://github.com/downtiser/Linux-learning/blob/master/pic5.jpg)
+        2. `!命令编号`可重复执行历史中某条编号对应的命令
 * `sosreport`:用于收集系统配置及架构信息并输出诊断文档
 ## 工作目录切换命令
 * `pwd`：用于显示用户当前所处的工作目录
@@ -141,16 +143,53 @@ root     pts/1        2018-08-05 11:28 (192.168.10.1)
         2. `ls -ld /root`>>>`dr-xr-x---. 19 root root 4096 Aug  5 11:28 /root`
 ## 文本文件查看与编辑命令
 * `cat`:用于查看较短小文本文件内容
-    * 格式：`cat 参数 文本文件` 可以配合**-n**参数以显示行数
+    * 格式：`cat 参数 文本文件` 可以配合 **-n** 参数以显示行数
 * `more`:与`cat`类似，但更适合查看内容较多的文本文件,另外会在文本末尾显示当前文本占全文本的百分比
     * 格式：`more 文本文件`
-* `head`:用于查看文本文件开头指定行数的内容,通常配合**-n**参数指定行数
+* `head`:用于查看文本文件开头指定行数的内容,通常配合 **-n** 参数指定行数
     * 格式:`head -n 指定行数 文本文件`
-* `tail`:与`head`类似，区别在于`tail`查看文件末尾,另外配合**-f**参数可以持续刷新查看一个文件的末尾内容
+* `tail`:与`head`类似，区别在于`tail`查看文件末尾,另外配合 **-f** 参数可以持续刷新查看一个文件的末尾内容
     * 格式:`tail 参数 文本文件`
     * 例:
         1. `tail -f /var/log/message` 可以发现内容在变化
+* `tr`:替换文本文件中的指定字符
+    * 格式：`tr 原字符 指定字符`
+    * 例：
+        1. `cat /root/initial-setup-ks.cfg | tr @ #` 此处利用管道符将本要输出到屏幕上的文本传递给了`tr`命令，再将其中的 @ 字符替换为 **\#**
+* `wc`:根据参数不同返回一个文本文件中的行数、词数、字节数
+    * 常用参数：
+        1. **-l**:返回行数
+        2. **-w**:返回词数
+        3. **-c**:返回字节数
+    * 例：
+        1. `wc -lwc initial-setup-ks.cfg`>>>`49  110 1269 initial-setup-ks.cfg`
+* `stat`:用于查看文件存储信息和时间信息，包括3个关键时间atime,mtime.ctime
+    * 格式：`stat 文件名`
+    * 例：
+        1. `stat initial-setup-ks.cfg`>>>  
+                                        ![结果](https://github.com/downtiser/Linux-learning/blob/master/pic6.jpg)
+* `cut`:以列为单位提取文本内容
+    * 格式:`cut 参数 文本文件`
+    * 常用参数:
+        1. **-d**分隔符 **-d** 后指定分隔符用于分割出列,例如`-d :`指定了冒号为分隔符
+        2. **-f** 用于取出指定列,`-f 1`即选出第一列
+    * 例：
+        1. `cut -d : -f 1 /etc/passwd` 意为以冒号为分隔符分割passwd的文本为列，再选出其中的第一列
+* `diff`:逐行比较几个文本文件是否相同
+    * 格式：`diff 参数 文件1 文件2`
+    * 常用参数：
+        1. **--brief** 如果不同才会报告
+        2. **-s** 如果相同才会报告
+        3. **-c** 用于显示两文本中不同之处,默认显示3行
+        4. **-u** 用于显示两文本中相同之处，默认显示3行
+    * 例：
+        1. `diff --brief initial-setup-ks.cfg anaconda-ks.cfg `>>>`Files initial-setup-ks.cfg and anaconda-ks.cfg differ`
+        2. `diff -s anaconda-ks.cfg anaconda-ks.cfg`>>>`Files anaconda-ks.cfg and anaconda-ks.cfg are identical`
+## 文件目录管理命令
 *
+
+
+                                       
             
 
 
