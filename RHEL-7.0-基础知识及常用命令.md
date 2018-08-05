@@ -57,7 +57,8 @@
         2. **-u**：用户以及其他详细信息
         3. **-x**：显示没有控制终端的进程
     * 例：
-        1. `ps -aux`>>>                           
+        1. `ps -aux`>>>  
+![结果](https://github.com/downtiser/Linux-learning/blob/master/pic1.jpg)                           
                             
         
 
