@@ -17,7 +17,7 @@
 
 ## 命令格式:   
 **命令** **参数** **对象**  
-参数:让命令更加贴近我们的工作需求，是对命令的补充  
+参数: 让命令更加贴近我们的工作需求，是对命令的补充  
 对象：命令处理的目标
 
 ## 参数格式：  
@@ -91,8 +91,7 @@
 * `ifconfig`:获取网卡配置及网络状态等信息
     * 格式：`ifconfig 网络设备 参数`
     * 例：
-        1. `ifconfig`>>>应该注意结果中的 **inet** , **ether** 参数值,分别表示ipv4地址和Mac地址,如果没有inet一项,一般是网卡配置文件没有配置好或者网卡没有激活.网卡配置可见第九章
-        ![结果](https://github.com/downtiser/Linux-learning/blob/master/pic3.jpg)
+        1. `ifconfig`>>>应该注意结果中的 **inet** , **ether** 参数值,分别表示ipv4地址和Mac地址,如果没有inet一项,一般是网卡配置文件没有配置好或者网卡没有激活.网卡配置可见第九章![结果](https://github.com/downtiser/Linux-learning/blob/master/pic3.jpg)
 * `uname`:用于查看系统内核与系统版本等信息
     * 格式:`uname 参数`
     * 例：
@@ -186,7 +185,20 @@ root     pts/1        2018-08-05 11:28 (192.168.10.1)
         1. `diff --brief initial-setup-ks.cfg anaconda-ks.cfg `>>>`Files initial-setup-ks.cfg and anaconda-ks.cfg differ`
         2. `diff -s anaconda-ks.cfg anaconda-ks.cfg`>>>`Files anaconda-ks.cfg and anaconda-ks.cfg are identical`
 ## 文件目录管理命令
-*
+* `touch`:用于创建文件或修改文件的3个time
+    * 格式：`touch 参数 文件`
+    * 常用参数:
+        1. **-a**: 仅修改最后访问时间
+        2. **-m**: 仅修改最后修过事件
+        3. **-d**: 以字符串形式修改文件的atime和mtime
+        4. **-t**: 类似 **-d** 以时间戳格式修改时间 20180805173015 即2018年8月5日17点30分15秒
+    * 例：
+        1. `touch -d "2018-8-5 17:30:15" net.txt`>>>用`stat`查看文件信息，atime和mtime都修改为了指定时间
+        2. `touch -at 20180805183015 net.txt`>>>查看文件后只有atime被修改了.**注意：** 使用 **-a** , **-m**参数时如果用字符串格式的时间需搭配 **-d** 参数，如果用时间戳格式的时间需搭配 **-t** 参数
+* `mkdir`:用于创建目录,可用 **-p** 参数用于递归的创建目录
+    * 例：
+        1. `mkdir -p /root/layer1/layer2/layer3`
+
 
 
                                        
